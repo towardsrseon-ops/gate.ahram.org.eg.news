@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cairo Play", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-display: "Cairo", system-ui, -apple-system, sans-serif;
   --font-body: "Cairo", system-ui, -apple-system, sans-serif;
   --color-ahram-crimson: #c4161c;
   --color-ahram-crimson-dark: #9e1116;
