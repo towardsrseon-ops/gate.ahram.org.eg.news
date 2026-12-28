@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
-import { TICKER_ITEMS, type NewsItem } from '../data/articleData';
+import { TICKER_ITEMS } from '../data/articleData';
 
-interface TickerBarProps {
-  onSelectItem: (item: NewsItem) => void;
-}
-
-export const TickerBar: React.FC<TickerBarProps> = ({ onSelectItem }) => {
+export const TickerBar: React.FC = () => {
   const [paused, setPaused] = useState(false);
 
-  // Duplicate items once so the CSS infinite scroll loops seamlessly
   const loopItems = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
   return (
@@ -23,22 +18,35 @@ export const TickerBar: React.FC<TickerBarProps> = ({ onSelectItem }) => {
 
         <div className="flex-1 overflow-hidden flex items-center relative px-3">
           <div className={`ticker-track ${paused ? 'paused' : ''}`}>
-            {loopItems.map((item, idx) => (
-              <React.Fragment key={`${item.id}-${idx}`}>
-                <button
-                  type="button"
-                  onClick={() => onSelectItem(item)}
-                  className={`text-xs sm:text-[13px] font-semibold cursor-pointer transition-colors hover:text-[#c4161c] px-4 ${
-                    item.featured ? 'text-[#c4161c]' : 'text-[#1b1f24]'
-                  }`}
-                >
-                  {item.title}
-                </button>
-                <span className="text-[#c4161c]/60 font-bold select-none" aria-hidden="true">
-                  |
-                </span>
-              </React.Fragment>
-            ))}
+            {loopItems.map((item, idx) =>
+              item.featured ? (
+                <React.Fragment key={`${item.id}-${idx}`}>
+                  <a
+                    href={item.href}
+                    className="text-xs sm:text-[13px] font-semibold transition-colors text-[#c4161c] hover:text-[#9e1116] px-4"
+                  >
+                    {item.title}
+                  </a>
+                  <span className="text-[#c4161c]/60 font-bold select-none" aria-hidden="true">
+                    |
+                  </span>
+                </React.Fragment>
+              ) : (
+                <React.Fragment key={`${item.id}-${idx}`}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs sm:text-[13px] font-semibold transition-colors text-[#1b1f24] hover:text-[#c4161c] px-4"
+                  >
+                    {item.title}
+                  </a>
+                  <span className="text-[#c4161c]/60 font-bold select-none" aria-hidden="true">
+                    |
+                  </span>
+                </React.Fragment>
+              )
+            )}
           </div>
         </div>
 

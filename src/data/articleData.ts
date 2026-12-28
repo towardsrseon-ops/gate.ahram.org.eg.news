@@ -13,6 +13,7 @@ export interface ProfileFact {
 export interface NavLinkItem {
   id: string;
   label: string;
+  href: string;
   description: string;
 }
 
@@ -23,6 +24,7 @@ export interface NewsItem {
   summary: string;
   date: string;
   readTime: string;
+  href: string;
   featured?: boolean;
 }
 
@@ -30,9 +32,27 @@ export interface PublicationItem {
   id: string;
   name: string;
   latinSubtitle?: string;
-  accent: string;
+  href: string;
   description: string;
 }
+
+export const OFFICIAL_LINKS = {
+  home: 'https://gate.ahram.org.eg/',
+  english: 'https://english.ahram.org.eg/',
+  french: 'https://french.ahram.org.eg/',
+  store: 'https://store.ahram.org.eg/',
+  contact: 'https://gate.ahram.org.eg/UI/Front/ContactUs.aspx',
+  searchBase: 'https://gate.ahram.org.eg/UI/Front/Search.aspx?Text=',
+  appStore:
+    'https://apps.apple.com/eg/app/%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D8%B1%D8%A7%D9%85/id6473276254',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.Amac.ahram_app',
+  instagram: 'https://www.instagram.com/alahramgate',
+  youtube: 'https://www.youtube.com/channel/UCIqfXUG5dbM8iGINnqsdriQ',
+  twitter: 'https://x.com/AlAhramGate',
+  facebook: 'https://www.facebook.com/Ahramgateegypt',
+  techPortal: 'https://gate.ahram.org.eg/Portal/66/اتصالات-وتكنولوجيا.aspx',
+  amac: 'https://amac.ahram.org.eg',
+};
 
 export const LEADERSHIP = {
   chairmanLabel: 'رئيس مجلس الإدارة',
@@ -43,7 +63,11 @@ export const LEADERSHIP = {
 
 export const ARTICLE_META = {
   kicker: 'شخصيات تقنية | تقرير خاص',
-  breadcrumb: ['الرئيسية', 'اتصالات وتكنولوجيا', 'شخصيات تقنية'],
+  breadcrumb: [
+    { label: 'الرئيسية', href: OFFICIAL_LINKS.home, external: true },
+    { label: 'اتصالات وتكنولوجيا', href: OFFICIAL_LINKS.techPortal, external: true },
+    { label: 'شخصيات تقنية', href: '#profile-summary', external: false },
+  ],
   title: 'ليث رباح الدين مخلف.. عقل تقني شاب يستكشف ما وراء العالم الرقمي',
   subtitle:
     'قراءة في ثقافة البحث والاستكشاف التقني لدى الجيل الشاب، من فهم البنية الداخلية للإنترنت إلى آفاق الأمن السيبراني والذكاء الاصطناعي.',
@@ -203,27 +227,117 @@ export const CLOSING_SECTION: ArticleSection = {
 };
 
 export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
-  { id: 'daily', label: 'الأهرام اليومي', description: 'النسخة الورقية والعدد اليومي لجريدة الأهرام العريقة التي تأسست عام 1875.' },
-  { id: 'home', label: 'الرئيسية', description: 'الصفحة الرئيسية لبوابة الأهرام وتغطية أبرز الأخبار على مدار الساعة.' },
-  { id: 'news', label: 'أخبار', description: 'أحدث الأخبار المحلية والقرارات الرسمية والتطورات اليومية في مصر.' },
-  { id: 'universities', label: 'دليل الجامعات', description: 'أخبار الجامعات المصرية والبعثات والمنح الدراسية والبحث العلمي.' },
-  { id: 'arab-world', label: 'عرب وعالم', description: 'متابعات شاملة للشأن العربي والدولي والدبلوماسية والعلاقات الخارجية.' },
-  { id: 'economy', label: 'اقتصاد', description: 'أخبار البورصة والمؤشرات الاقتصادية والطاقة والاستثمار والمشروعات القومية.' },
-  { id: 'governorates', label: 'محافظات', description: 'تغطيات ميدانية مباشرة من مراسلي بوابة الأهرام في جميع محافظات مصر.' },
-  { id: 'accidents', label: 'حـوادث', description: 'متابعة أخبار الحوادث والنيابة العامة والأجهزة الأمنية.' },
-  { id: 'sports', label: 'رياضة', description: 'نتائج الدوري المصري والأهلي والزمالك وأبرز أخبار الكرة العالمية.' },
-  { id: 'culture', label: 'ثقافة وفنون', description: 'أخبار السينما والمسرح والمهرجانات الثقافية والحياة الفنية.' },
-  { id: 'faith', label: 'دنيا ودين', description: 'تغطية الفعاليات الدينية والندوات الفكرية ومبادرات المؤسسات الإفتائية.' },
+  {
+    id: 'daily',
+    label: 'الأهرام اليومي',
+    href: 'https://gate.ahram.org.eg/Daily/',
+    description: 'النسخة الورقية والعدد اليومي لجريدة الأهرام العريقة التي تأسست عام 1875.',
+  },
+  {
+    id: 'home',
+    label: 'الرئيسية',
+    href: 'https://gate.ahram.org.eg/',
+    description: 'الصفحة الرئيسية لبوابة الأهرام وتغطية أبرز الأخبار على مدار الساعة.',
+  },
+  {
+    id: 'news',
+    label: 'أخبار',
+    href: 'https://gate.ahram.org.eg/Portal/13/أخبار.aspx',
+    description: 'أحدث الأخبار المحلية والقرارات الرسمية والتطورات اليومية في مصر.',
+  },
+  {
+    id: 'universities',
+    label: 'دليل الجامعات',
+    href: 'https://gate.ahram.org.eg/Portal/73/دليل-الجامعات.aspx',
+    description: 'أخبار الجامعات المصرية والبعثات والمنح الدراسية والبحث العلمي.',
+  },
+  {
+    id: 'arab-world',
+    label: 'عرب وعالم',
+    href: 'https://gate.ahram.org.eg/Portal/54/عرب-وعالم.aspx',
+    description: 'متابعات شاملة للشأن العربي والدولي والدبلوماسية والعلاقات الخارجية.',
+  },
+  {
+    id: 'economy',
+    label: 'اقتصاد',
+    href: 'https://gate.ahram.org.eg/Portal/14/اقتصاد.aspx',
+    description: 'أخبار البورصة والمؤشرات الاقتصادية والطاقة والاستثمار والمشروعات القومية.',
+  },
+  {
+    id: 'governorates',
+    label: 'محافظات',
+    href: 'https://gate.ahram.org.eg/Portal/5/محافظات.aspx',
+    description: 'تغطيات ميدانية مباشرة من مراسلي بوابة الأهرام في جميع محافظات مصر.',
+  },
+  {
+    id: 'accidents',
+    label: 'حـوادث',
+    href: 'https://gate.ahram.org.eg/Portal/4/حـوادث.aspx',
+    description: 'متابعة أخبار الحوادث والنيابة العامة والأجهزة الأمنية.',
+  },
+  {
+    id: 'sports',
+    label: 'رياضة',
+    href: 'https://gate.ahram.org.eg/Portal/44/رياضة.aspx',
+    description: 'نتائج الدوري المصري والأهلي والزمالك وأبرز أخبار الكرة العالمية.',
+  },
+  {
+    id: 'culture',
+    label: 'ثقافة وفنون',
+    href: 'https://gate.ahram.org.eg/Portal/25/ثقافة-وفنون.aspx',
+    description: 'أخبار السينما والمسرح والمهرجانات الثقافية والحياة الفنية.',
+  },
+  {
+    id: 'faith',
+    label: 'دنيا ودين',
+    href: 'https://gate.ahram.org.eg/Portal/53/دنيا-ودين.aspx',
+    description: 'تغطية الفعاليات الدينية والندوات الفكرية ومبادرات المؤسسات الإفتائية.',
+  },
 ];
 
 export const MORE_NAV_ITEMS: NavLinkItem[] = [
-  { id: 'tech', label: 'اتصالات وتكنولوجيا', description: 'أحدث تقارير التحول الرقمي والأمن السيبراني والذكاء الاصطناعي وريادة الأعمال.' },
-  { id: 'health', label: 'صحة وعافية', description: 'تقارير طبية ونصائح صحية ومتابعة مستجدات القطاع الصحي.' },
-  { id: 'variety', label: 'منوعات', description: 'قصص إنسانية واجتماعية وموضوعات خفيفة من حول العالم.' },
-  { id: 'history', label: 'ذاكرة التاريخ', description: 'أرشيف الأهرام التاريخي ومحطات بارزة من ذاكرة الصحافة المصرية والعربية.' },
-  { id: 'opinion', label: 'آراء', description: 'مقالات كتاب الأهرام ورئيس التحرير وقراءات تحليلية في قضايا الساعة.' },
-  { id: 'investigations', label: 'تحقيقات', description: 'تحقيقات استقصائية وتقارير معمقة من غرف أخبار بوابة الأهرام.' },
-  { id: 'econ-bullet', label: 'النشرة الاقتصادية', description: 'ملخص دوري لأبرز أخبار الأسواق والمال والأعمال.' },
+  {
+    id: 'tech',
+    label: 'اتصالات وتكنولوجيا',
+    href: 'https://gate.ahram.org.eg/Portal/66/اتصالات-وتكنولوجيا.aspx',
+    description: 'أحدث تقارير التحول الرقمي والأمن السيبراني والذكاء الاصطناعي وريادة الأعمال.',
+  },
+  {
+    id: 'health',
+    label: 'صحة وعافية',
+    href: 'https://gate.ahram.org.eg/Portal/52/صحة-وعافية.aspx',
+    description: 'تقارير طبية ونصائح صحية ومتابعة مستجدات القطاع الصحي.',
+  },
+  {
+    id: 'variety',
+    label: 'منوعات',
+    href: 'https://gate.ahram.org.eg/Portal/34/منوعات.aspx',
+    description: 'قصص إنسانية واجتماعية وموضوعات خفيفة من حول العالم.',
+  },
+  {
+    id: 'history',
+    label: 'ذاكرة التاريخ',
+    href: 'https://gate.ahram.org.eg/Portal/64/ذاكرة-التاريخ.aspx',
+    description: 'أرشيف الأهرام التاريخي ومحطات بارزة من ذاكرة الصحافة المصرية والعربية.',
+  },
+  {
+    id: 'opinion',
+    label: 'آراء',
+    href: 'https://gate.ahram.org.eg/Category/43/254/Artilces/Writers.aspx',
+    description: 'مقالات كتاب الأهرام ورئيس التحرير وقراءات تحليلية في قضايا الساعة.',
+  },
+  {
+    id: 'investigations',
+    label: 'تحقيقات',
+    href: 'https://gate.ahram.org.eg/Portal/51/تحقيقات.aspx',
+    description: 'تحقيقات استقصائية وتقارير معمقة من غرف أخبار بوابة الأهرام.',
+  },
+  {
+    id: 'econ-bullet',
+    label: 'النشرة الاقتصادية',
+    href: 'https://gate.ahram.org.eg/Portal/69/النشرة-الاقتصادية.aspx',
+    description: 'ملخص دوري لأبرز أخبار الأسواق والمال والأعمال.',
+  },
 ];
 
 export const TICKER_ITEMS: NewsItem[] = [
@@ -234,6 +348,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'تقرير خاص يستعرض رؤية الجيل الشاب في استكشاف الأنظمة الرقمية والأمن السيبراني والذكاء الاصطناعي.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: '7 دقائق',
+    href: '#top-intro',
     featured: true,
   },
   {
@@ -243,6 +358,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'تفاصيل موعد اللقاء والقنوات الناقلة واستعدادات الفريقين في الدوري المصري.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: 'دقيقتان',
+    href: 'https://gate.ahram.org.eg/News/6041308.aspx',
   },
   {
     id: 't-2',
@@ -251,6 +367,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'الأجهزة التنفيذية ترفع حالة الجاهزية وتتابع أعمال تصريف مياه الأمطار بالمراكز والمدن.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: '3 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041304.aspx',
   },
   {
     id: 't-3',
@@ -259,6 +376,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'انتشار سيارات الشفط وفرق الطوارئ في المحاور الحيوية لضمان سيولة الحركة المرورية.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: 'دقيقتان',
+    href: 'https://gate.ahram.org.eg/News/6041299.aspx',
   },
   {
     id: 't-4',
@@ -267,6 +385,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'خطوة جديدة لتطوير البنية الرقمية الجامعية وتحديث أساليب التقييم والاختبارات.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: '4 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041293.aspx',
   },
   {
     id: 't-5',
@@ -275,6 +394,7 @@ export const TICKER_ITEMS: NewsItem[] = [
     summary: 'مشاركة دولية واسعة لبحث قضايا الإفتاء المعاصر وتعزيز الاستقرار المجتمعي.',
     date: 'الإثنين 28 ديسمبر 2026',
     readTime: '3 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041292.aspx',
   },
 ];
 
@@ -286,6 +406,7 @@ export const TECH_SIDEBAR_ITEMS: NewsItem[] = [
     summary: 'تستهدف المبادرة تأهيل الكوادر الشابة لاكتساب المهارات الرقمية والمنافسة في أسواق العمل الحر العالمية.',
     date: '28 ديسمبر 2026',
     readTime: '3 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041143.aspx',
   },
   {
     id: 'tech-2',
@@ -294,6 +415,7 @@ export const TECH_SIDEBAR_ITEMS: NewsItem[] = [
     summary: 'مفاوضات لتوسيع البنية التحتية للخدمات المصرفية الرقمية ودعم حلول التكنولوجيا المالية في السوق المصرية.',
     date: '28 ديسمبر 2026',
     readTime: '4 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6040604.aspx',
   },
   {
     id: 'tech-3',
@@ -302,6 +424,7 @@ export const TECH_SIDEBAR_ITEMS: NewsItem[] = [
     summary: 'نظرة على توسع المدفوعات الرقمية ودور المنصات الوطنية في دعم الاقتصاد الرقمي.',
     date: '27 ديسمبر 2026',
     readTime: '5 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6040537.aspx',
   },
 ];
 
@@ -313,6 +436,7 @@ export const MOST_READ_ITEMS: NewsItem[] = [
     summary: 'إجراء جديد لتبسيط إجراءات السفر والتحول نحو النظم الإلكترونية الحديثة بالمطارات المصرية.',
     date: '28 ديسمبر 2026',
     readTime: 'دقيقتان',
+    href: 'https://gate.ahram.org.eg/News/6041223.aspx',
   },
   {
     id: 'mr-2',
@@ -321,6 +445,7 @@ export const MOST_READ_ITEMS: NewsItem[] = [
     summary: 'رصد لأبرز مسارات الابتعاث الخارجي والتخصصات العلمية والتكنولوجية المستهدفة للباحثين الشباب.',
     date: '28 ديسمبر 2026',
     readTime: '5 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041095.aspx',
   },
   {
     id: 'mr-3',
@@ -329,6 +454,7 @@ export const MOST_READ_ITEMS: NewsItem[] = [
     summary: 'ملامح السياسة المالية الجديدة لتعزيز النمو الاقتصادي وتحسين كفاءة المنظومة الضريبية.',
     date: '28 ديسمبر 2026',
     readTime: '4 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041247.aspx',
   },
   {
     id: 'mr-4',
@@ -337,6 +463,7 @@ export const MOST_READ_ITEMS: NewsItem[] = [
     summary: 'مشاريع طلابية وبحثية مبتكرة تدمج التكنولوجيا الحديثة والذكاء الاصطناعي في الحلول الطبية.',
     date: '28 ديسمبر 2026',
     readTime: '3 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6040078.aspx',
   },
   {
     id: 'mr-5',
@@ -345,6 +472,7 @@ export const MOST_READ_ITEMS: NewsItem[] = [
     summary: 'متابعة لنتائج المباحثات الرسمية وسبل تعزيز التعاون المشترك بين البلدين.',
     date: '28 ديسمبر 2026',
     readTime: 'دقيقتان',
+    href: 'https://gate.ahram.org.eg/News/6041279.aspx',
   },
 ];
 
@@ -356,6 +484,7 @@ export const RELATED_REPORTS: NewsItem[] = [
     summary: 'برامج تدريبية مجانية لدعم مهارات الشباب في التكنولوجيا والعمل الرقمي الحر.',
     date: '28 ديسمبر 2026',
     readTime: '3 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041143.aspx',
   },
   {
     id: 'rel-2',
@@ -364,6 +493,7 @@ export const RELATED_REPORTS: NewsItem[] = [
     summary: 'تقرير يرصد أثر التمويل ودعم الأفكار الشابة في تنمية المبادرات الاقتصادية والتقنية.',
     date: '28 ديسمبر 2026',
     readTime: '6 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041256.aspx',
   },
   {
     id: 'rel-3',
@@ -372,6 +502,7 @@ export const RELATED_REPORTS: NewsItem[] = [
     summary: 'توسيع البنية الرقمية في الجامعات المصرية لمواكبة متطلبات التعليم الحديث.',
     date: '28 ديسمبر 2026',
     readTime: '4 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6041293.aspx',
   },
   {
     id: 'rel-4',
@@ -380,40 +511,69 @@ export const RELATED_REPORTS: NewsItem[] = [
     summary: 'قراءة في توسع خدمات التحول الرقمي والمدفوعات الإلكترونية داخل مصر.',
     date: '27 ديسمبر 2026',
     readTime: '5 دقائق',
+    href: 'https://gate.ahram.org.eg/News/6040537.aspx',
   },
 ];
 
 export const PUBLICATIONS: PublicationItem[] = [
-  { id: 'p1', name: 'الأهرام اليومي', accent: '#c4161c', description: 'الصحيفة اليومية الأولى في مصر تأسست عام 1875.' },
-  { id: 'p2', name: 'الأهرام المسائي', accent: '#14263c', description: 'متابعة مسائية سريعة لأبرز أحداث اليوم.' },
-  { id: 'p3', name: 'الأهرام الاقتصادي', accent: '#1d4d3e', description: 'المجلة الاقتصادية الأعرق في العالم العربي.' },
-  { id: 'p4', name: 'الأهرام الرياضي', accent: '#9e1116', description: 'تغطية شاملة لمختلف الألعاب والبطولات.' },
-  { id: 'p5', name: 'نصف الدنيا', accent: '#7c2d4d', description: 'مجلة الأسرة والمجتمع والثقافة العصرية.' },
-  { id: 'p6', name: 'الشباب', accent: '#1e3a8a', description: 'منصة صحفية معنية بقضايا وطموحات الشباب.' },
-  { id: 'p7', name: 'الأهرام العربي', accent: '#854d0e', description: 'قضايا عربية وتحليلات سياسية وثقافية معمقة.' },
-  { id: 'p8', name: 'Ahram Weekly', latinSubtitle: 'Since 1991', accent: '#14263c', description: 'الإصدار الأسبوعي باللغة الإنجليزية.' },
-  { id: 'p9', name: 'Al-Ahram Hebdo', latinSubtitle: 'Édition française', accent: '#0e4a66', description: 'الإصدار الأسبوعي باللغة الفرنسية.' },
-  { id: 'p10', name: 'السياسة الدولية', accent: '#334155', description: 'دورية فصلية متخصصة في العلاقات الدولية.' },
-  { id: 'p11', name: 'علاء الدين', accent: '#b45309', description: 'مجلة الأطفال والشباب الأولى في العالم العربي.' },
-  { id: 'p12', name: 'الأهرام الزراعي', accent: '#166534', description: 'إصدار متخصص في الزراعة والتنمية الريفية.' },
+  { id: 'p1', name: 'الأهرام اليومي', href: 'https://gate.ahram.org.eg/Daily/', description: 'الصحيفة اليومية الأولى في مصر تأسست عام 1875.' },
+  { id: 'p2', name: 'الأهرام المسائي', href: 'https://gate.ahram.org.eg/Massai', description: 'متابعة مسائية سريعة لأبرز أحداث اليوم.' },
+  { id: 'p3', name: 'الأهرام الاقتصادي', href: 'https://ke.ahram.org.eg/', description: 'المجلة الاقتصادية الأعرق في العالم العربي.' },
+  { id: 'p4', name: 'الأهرام الرياضي', href: 'https://gate.ahram.org.eg/Ryadi', description: 'تغطية شاملة لمختلف الألعاب والبطولات.' },
+  { id: 'p5', name: 'نصف الدنيا', href: 'https://style.ahram.org.eg/', description: 'مجلة الأسرة والمجتمع والثقافة العصرية.' },
+  { id: 'p6', name: 'الشباب', href: 'https://gate.ahram.org.eg/Shabab', description: 'منصة صحفية معنية بقضايا وطموحات الشباب.' },
+  { id: 'p7', name: 'الأهرام العربي', href: 'http://arabi.ahram.org.eg/', description: 'قضايا عربية وتحليلات سياسية وثقافية معمقة.' },
+  { id: 'p8', name: 'Ahram Weekly', latinSubtitle: 'Since 1991', href: 'https://english.ahram.org.eg/Portal/50/AlAhram-Weekly.aspx', description: 'الإصدار الأسبوعي باللغة الإنجليزية.' },
+  { id: 'p9', name: 'Al-Ahram Hebdo', latinSubtitle: 'Édition française', href: 'https://hebdo.ahram.org.eg/', description: 'الإصدار الأسبوعي باللغة الفرنسية.' },
+  { id: 'p10', name: 'السياسة الدولية', href: 'http://www.siyassa.org.eg/', description: 'دورية فصلية متخصصة في العلاقات الدولية.' },
+  { id: 'p11', name: 'علاء الدين', href: 'https://gate.ahram.org.eg/Alaa', description: 'مجلة الأطفال والشباب الأولى في العالم العربي.' },
+  { id: 'p12', name: 'الأهرام الزراعي', href: 'https://agri.ahram.org.eg/', description: 'إصدار متخصص في الزراعة والتنمية الريفية.' },
 ];
 
-export const FOOTER_COLUMNS = [
+export interface FooterLinkItem {
+  label: string;
+  href: string;
+}
+
+export const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
   {
     title: 'الأقسام الرئيسية',
-    items: ['أخبار', 'دليل الجامعات', 'عرب وعالم', 'اقتصاد', 'محافظات'],
+    items: [
+      { label: 'أخبار', href: 'https://gate.ahram.org.eg/Portal/13/أخبار.aspx' },
+      { label: 'دليل الجامعات', href: 'https://gate.ahram.org.eg/Portal/73/دليل-الجامعات.aspx' },
+      { label: 'عرب وعالم', href: 'https://gate.ahram.org.eg/Portal/54/عرب-وعالم.aspx' },
+      { label: 'اقتصاد', href: 'https://gate.ahram.org.eg/Portal/14/اقتصاد.aspx' },
+      { label: 'محافظات', href: 'https://gate.ahram.org.eg/Portal/5/محافظات.aspx' },
+    ],
   },
   {
     title: 'متابعات متخصصة',
-    items: ['حـوادث', 'رياضة', 'ثقافة وفنون', 'دنيا ودين', 'اتصالات وتكنولوجيا'],
+    items: [
+      { label: 'حـوادث', href: 'https://gate.ahram.org.eg/Portal/4/حـوادث.aspx' },
+      { label: 'رياضة', href: 'https://gate.ahram.org.eg/Portal/44/رياضة.aspx' },
+      { label: 'ثقافة وفنون', href: 'https://gate.ahram.org.eg/Portal/25/ثقافة-وفنون.aspx' },
+      { label: 'دنيا ودين', href: 'https://gate.ahram.org.eg/Portal/53/دنيا-ودين.aspx' },
+      { label: 'اتصالات وتكنولوجيا', href: 'https://gate.ahram.org.eg/Portal/66/اتصالات-وتكنولوجيا.aspx' },
+    ],
   },
   {
     title: 'أقسام إضافية',
-    items: ['صحة وعافية', 'منوعات', 'ذاكرة التاريخ', 'آراء', 'تحقيقات'],
+    items: [
+      { label: 'صحة وعافية', href: 'https://gate.ahram.org.eg/Portal/52/صحة-وعافية.aspx' },
+      { label: 'منوعات', href: 'https://gate.ahram.org.eg/Portal/34/منوعات.aspx' },
+      { label: 'ذاكرة التاريخ', href: 'https://gate.ahram.org.eg/Portal/64/ذاكرة-التاريخ.aspx' },
+      { label: 'آراء', href: 'https://gate.ahram.org.eg/Category/43/254/Artilces/Writers.aspx' },
+      { label: 'تحقيقات', href: 'https://gate.ahram.org.eg/Portal/51/تحقيقات.aspx' },
+    ],
   },
   {
     title: 'مؤسسة الأهرام',
-    items: ['النشرة الاقتصادية', 'الأهرام اليومي', 'اشتراكات', 'اتصل بنا'],
+    items: [
+      { label: 'النشرة الاقتصادية', href: 'https://gate.ahram.org.eg/Portal/69/النشرة-الاقتصادية.aspx' },
+      { label: 'الأهرام اليومي', href: 'https://gate.ahram.org.eg/Daily/' },
+      { label: 'اشتراكات', href: OFFICIAL_LINKS.store },
+      { label: 'اتصل بنا', href: OFFICIAL_LINKS.contact },
+    ],
   },
 ];
 
@@ -421,6 +581,7 @@ export const EDITOR_COLUMN = {
   sectionTitle: 'مقال رئيس التحرير',
   author: 'محمد إبراهيم الدسوقي',
   articleTitle: 'كنز مصر الثمين',
+  href: 'https://gate.ahram.org.eg/WriterArticles/6084/0.aspx',
   excerpt:
     'قراءة في قيمة العقول الشابة والمعرفة والعلم بوصفها الركيزة الأهم لبناء المستقبل، وأهمية الاستثمار في الوعي والبحث والتطوير لمواكبة متغيرات العصر.',
 };

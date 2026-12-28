@@ -23,7 +23,6 @@ interface ArticleContentProps {
   onToggleBookmark: () => void;
   onShare: () => void;
   onTagClick: (tag: string) => void;
-  onBreadcrumbClick: (crumb: string) => void;
 }
 
 const FONT_SIZE_CLASS: Record<'sm' | 'md' | 'lg', string> = {
@@ -39,7 +38,6 @@ export const ArticleContent: React.FC<ArticleContentProps> = ({
   onToggleBookmark,
   onShare,
   onTagClick,
-  onBreadcrumbClick,
 }) => {
   const [tocOpen, setTocOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -60,17 +58,17 @@ export const ArticleContent: React.FC<ArticleContentProps> = ({
       {/* Breadcrumb */}
       <nav aria-label="مسار التصفح" className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[#5a6470] no-print">
         {ARTICLE_META.breadcrumb.map((crumb, idx) => (
-          <React.Fragment key={crumb}>
+          <React.Fragment key={crumb.label}>
             {idx > 0 && <span className="text-slate-300">/</span>}
-            <button
-              type="button"
-              onClick={() => onBreadcrumbClick(crumb)}
-              className={`cursor-pointer transition-colors hover:text-[#c4161c] ${
+            <a
+              href={crumb.href}
+              {...(crumb.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className={`transition-colors hover:text-[#c4161c] ${
                 idx === ARTICLE_META.breadcrumb.length - 1 ? 'text-[#14263c] font-semibold' : ''
               }`}
             >
-              {crumb}
-            </button>
+              {crumb.label}
+            </a>
           </React.Fragment>
         ))}
       </nav>

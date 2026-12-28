@@ -1,11 +1,7 @@
 import React from 'react';
-import { PUBLICATIONS, type PublicationItem } from '../data/articleData';
+import { PUBLICATIONS } from '../data/articleData';
 
-interface PublicationsStripProps {
-  onSelectPublication: (pub: PublicationItem) => void;
-}
-
-export const PublicationsStrip: React.FC<PublicationsStripProps> = ({ onSelectPublication }) => {
+export const PublicationsStrip: React.FC = () => {
   return (
     <section
       id="public"
@@ -26,11 +22,13 @@ export const PublicationsStrip: React.FC<PublicationsStripProps> = ({ onSelectPu
           <div className="flex-1 overflow-x-auto no-scrollbar">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 min-w-[260px]">
               {PUBLICATIONS.map((pub) => (
-                <button
+                <a
                   key={pub.id}
-                  type="button"
-                  onClick={() => onSelectPublication(pub)}
-                  className="bg-white border border-[#e2e5e9] hover:border-[#c4161c]/50 px-3 py-3.5 text-center transition-all hover:shadow-sm cursor-pointer flex flex-col items-center justify-center min-h-[70px] group"
+                  href={pub.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={pub.description}
+                  className="bg-white border border-[#e2e5e9] hover:border-[#c4161c]/50 px-3 py-3.5 text-center transition-all hover:shadow-sm flex flex-col items-center justify-center min-h-[70px] group"
                 >
                   <span
                     className={`font-display font-black text-sm leading-tight text-[#14263c] group-hover:text-[#c4161c] transition-colors ${
@@ -44,7 +42,7 @@ export const PublicationsStrip: React.FC<PublicationsStripProps> = ({ onSelectPu
                       {pub.latinSubtitle}
                     </span>
                   )}
-                </button>
+                </a>
               ))}
             </div>
           </div>

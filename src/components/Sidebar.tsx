@@ -4,21 +4,15 @@ import {
   EDITOR_COLUMN,
   LEADERSHIP,
   MOST_READ_ITEMS,
+  OFFICIAL_LINKS,
   TECH_SIDEBAR_ITEMS,
-  type NewsItem,
 } from '../data/articleData';
 
 interface SidebarProps {
-  onSelectNews: (item: NewsItem) => void;
-  onOpenEditorColumn: () => void;
   onJumpToProfile: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({
-  onSelectNews,
-  onOpenEditorColumn,
-  onJumpToProfile,
-}) => {
+export const Sidebar: React.FC<SidebarProps> = ({ onJumpToProfile }) => {
   return (
     <aside className="space-y-7 no-print" aria-label="المحتوى الجانبي">
       {/* Editor-in-Chief Column Widget (authentic gate.ahram.org.eg bg-writer) */}
@@ -39,26 +33,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
             بقلم: <span className="font-bold text-white">{LEADERSHIP.editorName}</span>
           </p>
 
-          <button
-            type="button"
-            onClick={onOpenEditorColumn}
-            className="mt-2 font-display text-xl font-extrabold text-white hover:text-[#e2c27f] cursor-pointer transition-colors"
+          <a
+            href={EDITOR_COLUMN.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block font-display text-xl font-extrabold text-white hover:text-[#e2c27f] transition-colors"
           >
             {EDITOR_COLUMN.articleTitle}
-          </button>
+          </a>
 
           <p className="mt-3 text-xs text-slate-300 leading-relaxed line-clamp-3">
             {EDITOR_COLUMN.excerpt}
           </p>
 
-          <button
-            type="button"
-            onClick={onOpenEditorColumn}
-            className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#e2c27f] hover:text-white cursor-pointer transition-colors"
+          <a
+            href={EDITOR_COLUMN.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#e2c27f] hover:text-white transition-colors"
           >
-            <span>قراءة ملخص المقال</span>
+            <span>قراءة المقال كاملاً</span>
             <ArrowUpLeft className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
       </section>
 
@@ -72,10 +68,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <ol className="divide-y divide-[#eceff3]">
           {MOST_READ_ITEMS.map((item, idx) => (
             <li key={item.id}>
-              <button
-                type="button"
-                onClick={() => onSelectNews(item)}
-                className="w-full text-right p-3.5 hover:bg-[#f8f9fa] transition-colors cursor-pointer flex items-start gap-3 group"
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-right p-3.5 hover:bg-[#f8f9fa] transition-colors flex items-start gap-3 group"
               >
                 <span className="font-display text-2xl font-black text-[#c4161c]/80 leading-none pt-0.5 w-6 text-center shrink-0">
                   {idx + 1}
@@ -88,7 +85,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {item.title}
                   </span>
                 </div>
-              </button>
+              </a>
             </li>
           ))}
         </ol>
@@ -97,19 +94,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Technology & Telecoms Section */}
       <section className="border border-[#e2e5e9] bg-white sticky top-16">
         <div className="px-4 py-3 border-b-2 border-[#14263c] flex items-center justify-between bg-[#fafbfc]">
-          <h3 className="font-display text-base font-extrabold text-[#14263c]">
+          <a
+            href={OFFICIAL_LINKS.techPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-display text-base font-extrabold text-[#14263c] hover:text-[#c4161c] transition-colors"
+          >
             اتصالات وتكنولوجيا
-          </h3>
-          <span className="text-[11px] font-bold text-[#c4161c]">متابعات</span>
+          </a>
+          <a
+            href={OFFICIAL_LINKS.techPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] font-bold text-[#c4161c] hover:underline"
+          >
+            المزيد
+          </a>
         </div>
 
         <div className="divide-y divide-[#eceff3]">
           {TECH_SIDEBAR_ITEMS.map((item) => (
-            <button
+            <a
               key={item.id}
-              type="button"
-              onClick={() => onSelectNews(item)}
-              className="w-full text-right p-4 hover:bg-[#f8f9fa] transition-colors cursor-pointer group block"
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full text-right p-4 hover:bg-[#f8f9fa] transition-colors group block"
             >
               <span className="text-[11px] text-[#5a6470] font-semibold block mb-1.5">
                 {item.date} · {item.readTime}
@@ -117,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <h4 className="font-display text-[13.5px] font-bold text-[#14263c] group-hover:text-[#c4161c] leading-[1.65] transition-colors">
                 {item.title}
               </h4>
-            </button>
+            </a>
           ))}
         </div>
 
