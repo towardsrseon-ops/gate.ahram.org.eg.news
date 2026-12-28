@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo Play", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-body: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-ahram-crimson: #c4161c;
+  --color-ahram-crimson-dark: #9e1116;
+  --color-ahram-navy: #14263c;
+  --color-ahram-navy-deep: #0e1b2b;
+  --color-ahram-gold: #b69049;
+  --color-ahram-paper: #f8f9fa;
+  --color-ahram-border: #e2e5e9;
+  --color-ahram-ink: #1b1f24;
+  --color-ahram-muted: #5a6470;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color: var(--color-ahram-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth RTL breaking news ticker */
+@keyframes ahram-ticker-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: ahram-ticker-rtl 55s linear infinite;
+}
+
+.ticker-track:hover,
+.ticker-track.paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle custom scrollbar for horizontal publication strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean print stylesheet matching authentic newspaper printout */
+@media print {
+  header,
+  nav,
+  aside,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  article p {
+    font-size: 13pt !important;
+    line-height: 1.7 !important;
+  }
+}
